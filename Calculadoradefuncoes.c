@@ -2,410 +2,314 @@
 #include <stdlib.h>
 #include <math.h>
 #include <locale.h>
-int main()
+
+#define MAX 100
+
+/* Prototipos */
+void limparBuffer(void);
+void calcularBhaskara(void);
+void calcularPearson(void);
+void calcularPitagoras(void);
+void calcularCombinacaoEArranjo(void);
+void calcularAreasEVolumes(void);
+void distanciaEntrePontos(void);
+void calcularJurosCompostos(void);
+void calcularEstatisticas(void);
+void calcularDesvioPadrao(double v[], int n);
+void calcularMediana(double v[], int n);
+void calcularModa(double v[], int n);
+void ordenarVetor(double v[], int n);
+
+int main(void)
 {
-	setlocale(LC_ALL, "Portuguese");
-    int opcao = 0;
-    printf("Bem Vindo(a) a Calculadora de Funções.\n\n");
+    char input[10];
+    int opcao;
 
-    do
-    {
-    	//Menu de opções. Apresentação do programa e suas funcionalidades.
-        printf("Escolha o metodo de operacao que pretende usar:\n\n");
-        printf(" '1' Teorema de Pitágoras.\n");
-        printf(" '2' Formula de Bhaskara.\n");
-        printf(" '3' Distancia entre dois pontos no plano e espaco.\n");
-        printf(" '4' Cálculo de Juros Compostos\n");
-        printf(" '5' Sair do programa.\n");
+    setlocale(LC_ALL, "portuguese");
 
-        if (opcao == 0) // Leitura da operação escolhida pelo o usuario.
-        {
-            printf("\nDigite o numero da opcao desejada: ");
-            scanf("%d", &opcao);
-        }
-		// Laço para caso o usuario escolha uma opção diferente das apresentadas no menu.
-        if (opcao < 1 || opcao > 5)
-        {
-            system("cls");
-            printf("Por favor, escolha uma opção de 1 a 5.\n\n");
-            opcao = 0; //para alterar a funcionalidade escolhida.
-            continue; //Voltar ao início do loop.
-        }
+    printf("Bem vindo(a) a calculadora de funcoes.\n\n");
 
-        system("cls"); //Limpa a tela a partir da escolha.
+    do {
+        printf("Escolha o metodo de operacao que pretende usar\n");
+        printf("1 - Formula de Bhaskara\n");
+        printf("2 - Correlacao de Pearson\n");
+        printf("3 - Teorema de Pitagoras\n");
+        printf("4 - Combinacao e Arranjo\n");
+        printf("5 - Areas e Volumes\n");
+        printf("6 - Distancia entre pontos\n");
+        printf("7 - Calculo e demonstracao de juros compostos\n");
+        printf("8 - Estatisticas (desvio padrao, mediana e moda)\n");
+        printf("0 - Sair\n");
 
-		/* Uso do switch-case para a iniciação dos cálculos de cada uma das operações do switch-case principal.*/
-        switch (opcao)
-        {
-        /*TEOREMA DE PITAGORAS*/
-        case 1:
-        {
-            int opc_Pit = 0; // inicialização para entrar no laço de repetição.
-            double hip, cat1, cat2;
+        printf("Opcao: ");
+        if (fgets(input, sizeof(input), stdin) == NULL) continue;
 
-            printf("Metodo 'Teorema de Pitagoras' escolhido.\n\n");
-            /*Uso do while para o menu de escolhas da opção 'Teorema de Pitagoras'*/
-            while (opc_Pit < 1 || opc_Pit > 3)
-            {
-                printf("Por favor, escolha 1, 2 ou 3.\n");
-                printf("\n '1' Descobrir hipotenusa, tendo o comprimento dos catetos.\n");
-                printf(" '2' Encontrar o valor de um cateto atraves dos comprimentos da hipotenusa e outro cateto.\n");
-                printf(" '3' Para voltar para o menu inicial.\n");
-                printf("\nDigite o numero da opcao desejada: ");
-                scanf("%d", &opc_Pit);
-                system("cls");
-            }
-
-            system("cls");
-				/*switch-case para a opção 1 do switch principal.(Teorema de Pitagoras)*/
-            switch (opc_Pit)
-            {
-            case 1: /*Case 1 para descobrir a hipotenusa*/
-                printf("Digite o valor do cateto1: ");
-                scanf("%lf", &cat1);
-                printf("Digite o valor do cateto2: ");
-                scanf("%lf", &cat2);
-                printf("\n");
-
-                if (cat1 < 0 || cat2 < 0) /*Verifica se os valores dos catetos são negativos e informa o usuario*/
-                {
-                    printf("Não é um triangulo retangulo, pois, seu comprimento tem valor negativo!\n\n");
-                    system("pause");
-                    system("cls");
-                }
-                else /*Continuidade do calculo d"o valor da hipotenusa*/
-                {
-                    hip = sqrt(pow(cat1, 2) + pow(cat2, 2)); //Uso da biblioteca math.h, com as funções sqrt e pow(raiz quadrada e potencia).
-                    printf("O comprimento da hipotenusa é:%2.lf\n", hip);
-                    printf("\n");
-                    system("pause");
-                    system("cls");
-                }
-                continue;
-                break;
-				/*Case 2 para descobrir o valor do cateto tendo o valor da hipotenusa*/
-            case 2:
-                printf("Digite o valor do cateto: ");
-                scanf("%lf", &cat1);
-                printf("Digite o valor da hipotenusa: ");
-                scanf("%lf", &hip);
-				/*Verificação de que se os valores informados são congruentes com a definição de um triangulo*/
-                if (cat1 > hip || cat1 == hip)
-                {
-                    printf("\nNão é um triangulo retangulo\n");
-                }
-                else if (cat1 < 0)
-                {
-                    printf("\nNão é um triangulo retangulo, pois, seu comprimento tem valor negativo!\n");
-                }
-                else  /*Continuidade dos calculos após verificação*/
-                {void baskara(void) {
-    double a, b, c, delta, x1, x2;
-    printf("Digite a, b e c: ");
-    scanf("%lf %lf %lf", &a, &b, &c);
-
-    delta = b*b - 4*a*c;
-
-    if (delta < 0)
-        printf("Nao existem raizes reais.\n");
-    else {
-        x1 = (-b + sqrt(delta)) / (2*a);
-        x2 = (-b - sqrt(delta)) / (2*a);
-        printf("x1 = %.2lf | x2 = %.2lf\n", x1, x2);
-    }
-}
-                    cat2 = sqrt(pow(hip, 2) - pow(cat1, 2));
-                    printf("\nO comprimento do cateto é:%2.lf\n", cat2);
-                }
-
-                printf("\n");
-                system("pause");
-                system("cls");
-
-                break;
-            case 3: //Voltar para o do while
-                printf("Voltando ao menu inicial...\n");
-                printf("\n");
-                system("pause");
-                system("cls");
-                opcao = 0;
-            };
-            break;
+        if (sscanf(input, "%d", &opcao) != 1 || opcao < 0 || opcao > 8) {
+            printf("Entrada invalida! Digite um numero de 0 a 8.\n\n");
+            continue;
         }
 
-        case 2:   /*FORMULA DE BHASKARA*/
-        {
-            int d = 1;
-            double a, b, c;
-            double delta, x1, x2;
-			/*Menu de apresentação da 'formula de bhaskara'*/
-            printf("Metodo 'Formula de Bhaskara' escolhido.\n");
-            printf("\nPor favor, informe os valores de acordo com o requisitado.\n");
-            printf(">>>>> (a)x² - (b)x + (c) = 0\n");
-
-            if (d == 1)
-            {
-                printf("\nDigite o valor do coeficiente (a): ");
-                scanf("%lf", &a);
-                printf("Digite o valor do coeficiente (b): ");
-                scanf("%lf", &b);
-                printf("Digite o valor do coeficiente (c):void baskara(void) {
-    double a, b, c, delta, x1, x2;
-    printf("Digite a, b e c: ");
-    scanf("%lf %lf %lf", &a, &b, &c);
-
-    delta = b*b - 4*a*c;
-
-    if (delta < 0)
-        printf("Nao existem raizes reais.\n");
-    else {
-        x1 = (-b + sqrt(delta)) / (2*a);
-        x2 = (-b - sqrt(delta)) / (2*a);
-        printf("x1 = %.2lf | x2 = %.2lf\n", x1, x2);
-    }
-} ");
-                scanf("%lf", &c);
-				/*Calculo do delta*/
-                delta = pow(b, 2) - 4 * a * c;
-				 /* Verificando se o resultado do valor de delta vai ser maior, igual ou menor que zero, para determinar a quantidade de raizes */
-                if (delta > 0)
-                {
-                    x1 = (-b + sqrt(delta)) / (2 * a);
-                    x2 = (-b - sqrt(delta)) / (2 * a);
-
-                    printf("\nAs raízes são x1 =%2.lf e x2 =%2.lf\n", x1, x2);
-
-                    printf("\n");
-                    system("pause");
-                    system("cls");
-                }
-                else if (delta == 0)
-                {
-                    x1 = -b / (2 * a);
-
-                    printf("\nA funcao tem apenas uma raiz.\n");
-                    printf("\nA única raiz é x = %2.lf\n",void baskara(void) {
-    double a, b, c, delta, x1, x2;
-    printf("Digite a, b e c: ");
-    scanf("%lf %lf %lf", &a, &b, &c);
-
-    delta = b*b - 4*a*c;
-
-    if (delta < 0)
-        printf("Nao existem raizes reais.\n");
-    else {
-        x1 = (-b + sqrt(delta)) / (2*a);
-        x2 = (-b - sqrt(delta)) / (2*a);
-        printf("x1 = %.2lf | x2 = %.2lf\n", x1, x2);
-    }
-} x1);
-                    printf("\n");
-                    system("pause");
-                    system("cls");
-                }
-                else
-                {
-                    printf("\nA função não tem raízes reais.\n");
-                    printf("\n");
-                    system("pause");
-                    system("cls");
-                }
-
-            }
-
-            printf(" '1'' Calcular novamente.\n");
-            printf(" '2'' Voltar ao menu inicial.\n");
-            printf("\nDigite o numero da opção desejada: ");
-            scanf("%d", &d);
-
-            system("cls");
-
-           while(d < 0 || d > 2){
-            printf(" '1'' Calcular novamente.\n");
-            printf(" '2'' Voltar ao menu inicial.\n");
-            printf("\nDigite o numero da opção desejada: ");
-            scanf("%d", &d);
-            system("cls");
-           }
-
-            if (d == 2)
-            {
-                printf("Voltando ao menu inicial...\n");
-
-                printf("\n");
-                system("pause");
-                system("cls");void baskara(void) {
-    double a, b, c, delta, x1, x2;
-    printf("Digite a, b e c: ");
-    scanf("%lf %lf %lf", &a, &b, &c);
-
-    delta = b*b - 4*a*c;
-
-    if (delta < 0)
-        printf("Nao existem raizes reais.\n");
-    else {
-        x1 = (-b + sqrt(delta)) / (2*a);
-        x2 = (-b - sqrt(delta)) / (2*a);
-        printf("x1 = %.2lf | x2 = %.2lf\n", x1, x2);
-    }
-}
-
-                opcao = 0;
-            }
-
-            break;
+        switch(opcao) {
+            case 1: calcularBhaskara(); break;
+            case 2: calcularPearson(); break;
+            case 3: calcularPitagoras(); break;
+            case 4: calcularCombinacaoEArranjo(); break;
+            case 5: calcularAreasEVolumes(); break;
+            case 6: distanciaEntrePontos(); break;
+            case 7: calcularJurosCompostos(); break;
+            case 8: calcularEstatisticas(); break;
+            case 0: printf("Encerrando...\n"); break;
         }
 
-        case 3: /*DISTANCIA ENTRE DOIS PONTOS*/
-        {
-            int opc_Dab = 0; // para entrar no laço de repetição
-            double xa, xb, ya, yb, za, zb, dab;
-
-            printf("Metodo 'Distancia entre Dois Pontos' escolhido.\n\n");
-            while (opc_Dab < 1 || opc_Dab > 4) /*Uso do while para o menu de escolhas da opção 'Distancia entre dois pontos.'*/
-            {
-                printf("Por favor, escolha 1, 2 , 3 ou 4.\n\n");
-                printf(" '1', Coordenadas no eixo X.\n");
-                printf(" '2', Coordenadas nos eixos X e Y.\n");
-                printf(" '3', Coordenadas nos eixos X, Y, Z.\n");
-                printf(" '4', Voltar para o menu inicial.\n");
-                printf("\nDigite o numero da opção desejada: ");
-                scanf("%d", &opc_Dab);
-                system("cls");
-            }
-            system("cls");
-
-            switch (opc_Dab)
-            {
-            case 1: /*Case 1 para coordenadas no eixo X.*/
-                printf("Digite o valor de xa: ");
-                scanf("%lf", &xa);
-                printf("Digite o valor de xb: ");
-                scanf("%lf", &xb);
-
-                dab = xb - xa; //a distancia de dois pontos que estão apenas no eixo X
-                printf("\nA distancia é: %2.lf\n", dab);
-
-                printf("\n");
-                system("pause");
-                break;
-
-            case 2: /*Case 2 para coordenadas no eixo X e Y.*/
-                printf("Digite o valor de xa e ya: ");
-                scanf("%lf%*c%lf", &xa, &ya);
-                printf("Digite o valor de xb e yb: ");
-                scanf("%lf%*c%lf", &xb, &yb);
-
-                dab = sqrt(pow(xb - xa, 2) + pow(yb - ya, 2));  //a distancia de dois pontos que estão nos eixos X e Y. Com uso de math.h.
-                printf("\nA distancia é: %2.lf\n", dab);
-
-                printf("\n");
-                system("pause");
-                break;
-
-            case 3:  /*Case 2 para coordenadas no eixo X, Y e Z.*/
-                printf("Digite o valor de xa, ya, za: ");
-                scanf("%lf%*c%lf%*c%lf", &xa, &ya, &za);
-                printf("Digite o valor de xb, yb, zb: ");
-                scanf("%lf%*c%lf%*c%lf", &xb, &yb, &zb);
-
-                dab = sqrt(pow(xb - xa, 2) + pow(yb - ya, 2) + pow(zb - za, 2)); /*A distancia de dois pontos que estão no eixo X , Y e Z.*/
-                printf("\nA distancia é: %2.lf\n", dab);
-
-                printf("\n");
-                system("pause");
-                break;
-
-            case 4:
-                printf("Voltando ao menu inicial...\n");
-                printf("\n");
-                system("pause");
-                system("cls");
-                opcao = 0;
-                break;
-            }
-            break;
-        }
-
-        case 4: /*CALCULO DE JUROS COMPOSTOS*/
-        {
-            int p = 1; // Para entrar no if
-            double Mot, Cap, i, T, JurC;
-
-            printf("Metodo 'Calculo de Juros Compostos' escolhido.\n");
-
-            if (p == 1) /*Menu de apresentação do 'Calculo de Juros Compostos'*/
-            {
-                printf("\nDigite o capital inicial: ");
-                scanf("%lf", &Cap);
-
-                printf("Digite a taxa de juros: ");
-                scanf("%lf%*c", &i);
-
-                i = i / 100; //Transformaçaão da taxa em porcentagem.
-
-                printf("\nIMPORTANTE! O tempo deve estar na mesma unidade que a taxa.\n");
-
-                printf("\nDigite o tempo: ");
-                scanf("%lf%*c", &T);
-
-                Mot = Cap * pow(1 + i, T); /*Implementação da formula.*/
-                printf("\nO Montante e: %.2lf\n", Mot); // calculo do montante.
-
-                JurC = Mot - Cap;
-                printf("\nOs Juros sao: %.2lf\n", JurC); // calcular os juros compostos.
-
-                printf("\n");
-                system("pause");
-                system ("cls");
-            }
-
-            printf(" '1'' Calcular novamente.\n");
-            printf(" '2'' Voltar ao menu inicial.\n");
-            printf("\nDigite o numero da opção desejada: ");
-            scanf("%d", &p);
-
-            system("cls");
-
-
-
-            if (p == 2)
-            {
-             printf("Voltando ao menu inicial...\n");
-
-             printf("\n");
-             system("pause");
-             system("cls");
-
-             opcao = 0;
-            }
-            break;
-        }
-
-        case 5: /*SAIR DO PROGRAMA*/void baskara(void) {
-    double a, b, c, delta, x1, x2;
-    printf("Digite a, b e c: ");
-    scanf("%lf %lf %lf", &a, &b, &c);
-
-    delta = b*b - 4*a*c;
-
-    if (delta < 0)
-        printf("Nao existem raizes reais.\n");
-    else {
-        x1 = (-b + sqrt(delta)) / (2*a);
-        x2 = (-b - sqrt(delta)) / (2*a);
-        printf("x1 = %.2lf | x2 = %.2lf\n", x1, x2);
-    }
-}
-            printf("Saindo do programa. Obrigado!\n\n");
-            system("pause");
-            break;
-
-        default:
-            printf("Opção inválida!\n");
-        }
-
-    } while (opcao != 5);
+        printf("\n");
+    } while (opcao != 0);
 
     return 0;
+}
+
+/* ---------- Funcoes ---------- */
+void limparBuffer(void)
+{
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
+void calcularBhaskara(void)
+{
+    float a, b, c, x1, x2, delta;
+
+    printf("Digite o A da funcao: ");
+    scanf("%f", &a); limparBuffer();
+    
+    if (a == 0) {
+        printf("O valor de 'A' nao pode ser zero em uma equacao do 2o grau.\n");
+        return;
+    }
+
+    printf("Digite o B da funcao: ");
+    scanf("%f", &b); limparBuffer();
+    printf("Digite o C da funcao: ");
+    scanf("%f", &c); limparBuffer();
+
+    delta = b*b - 4*a*c;
+    printf("Delta = %.4f\n", delta);
+
+    if (delta < 0)
+        printf("Nao ha raizes reais.\n");
+    else if (delta == 0) {
+        x1 = -b / (2*a);
+        printf("Raiz unica: x = %.4f\n", x1);
+    } else {
+        x1 = (-b + sqrt(delta)) / (2*a);
+        x2 = (-b - sqrt(delta)) / (2*a);
+        printf("x' = %.4f\n", x1);
+        printf("x'' = %.4f\n", x2);
+    }
+}
+
+void calcularPearson(void)
+{
+    int n, i;
+    double x[MAX], y[MAX];
+    double media_x = 0.0, media_y = 0.0;
+    double soma_num = 0.0, soma_x = 0.0, soma_y = 0.0;
+    double raiz_denominador, resultado;
+
+    printf("Digite o numero de pares de dados N (max %d): ", MAX);
+    scanf("%d", &n); limparBuffer();
+
+    if (n <= 0 || n > MAX) {
+        printf("Valor invalido de N.\n");
+        return;
+    }
+
+    for (i = 0; i < n; i++) {
+        printf("X[%d]: ", i+1);
+        scanf("%lf", &x[i]); limparBuffer();
+    }
+    for (i = 0; i < n; i++) {
+        printf("Y[%d]: ", i+1);
+        scanf("%lf", &y[i]); limparBuffer();
+    }
+
+    for (i = 0; i < n; i++) {
+        media_x += x[i];
+        media_y += y[i];
+    }
+    media_x /= n;
+    media_y /= n;
+
+    for (i = 0; i < n; i++) {
+        soma_num += (x[i]-media_x)*(y[i]-media_y);
+        soma_x += (x[i]-media_x)*(x[i]-media_x);
+        soma_y += (y[i]-media_y)*(y[i]-media_y);
+    }
+
+    raiz_denominador = sqrt(soma_x * soma_y);
+    resultado = (raiz_denominador == 0.0) ? 0.0 : soma_num / raiz_denominador;
+
+    printf("Coeficiente de Pearson = %.4f\n", resultado);
+}
+
+void calcularPitagoras(void)
+{
+    float c1, c2, h;
+    printf("Digite o valor do cateto 1: "); scanf("%f", &c1); limparBuffer();
+    printf("Digite o valor do cateto 2: "); scanf("%f", &c2); limparBuffer();
+    h = sqrt(c1*c1 + c2*c2);
+    printf("Hipotenusa = %.4f\n", h);
+}
+
+void calcularCombinacaoEArranjo(void)
+{
+    int n, p, i;
+    unsigned long long nFat = 1, pFat = 1, npFat = 1;
+    unsigned long long combinacao, arranjo;
+
+    printf("Digite o valor de n (max 20): "); scanf("%d", &n); limparBuffer();
+    printf("Digite o valor de p: "); scanf("%d", &p); limparBuffer();
+
+    if (p > n || n < 0 || p < 0 || n > 20) {
+        printf("Valores invalidos! Para evitar estouro de memoria, 'n' deve ser no maximo 20.\n");
+        return;
+    }
+
+    for (i = 1; i <= n; i++) nFat *= i;
+    for (i = 1; i <= p; i++) pFat *= i;
+    for (i = 1; i <= n-p; i++) npFat *= i;
+
+    combinacao = nFat / (pFat*npFat);
+    arranjo = nFat / npFat;
+
+    printf("Combinacao C(%d,%d) = %llu\n", n, p, combinacao);
+    printf("Arranjo A(%d,%d) = %llu\n", n, p, arranjo);
+}
+
+void calcularAreasEVolumes(void)
+{
+    double pi = 3.141592653589793;
+    double lado, raio, base, altura;
+
+    printf("Lado do quadrado/cubo: "); scanf("%lf",&lado); limparBuffer();
+    printf("Area do quadrado = %.4f\n", lado*lado);
+    printf("Volume do cubo = %.4f\n", lado*lado*lado);
+
+    printf("Raio do circulo/esfera: "); scanf("%lf",&raio); limparBuffer();
+    printf("Area do circulo = %.4f\n", pi*raio*raio);
+    printf("Volume da esfera = %.4f\n", (4.0/3.0)*pi*raio*raio*raio);
+
+    printf("Base do triangulo: "); scanf("%lf",&base); limparBuffer();
+    printf("Altura do triangulo: "); scanf("%lf",&altura); limparBuffer();
+    printf("Area do triangulo = %.4f\n", (base*altura)/2.0);
+}
+
+void distanciaEntrePontos(void)
+{
+    double x1,y1,z1,x2,y2,z2;
+    printf("x1: "); scanf("%lf",&x1); limparBuffer();
+    printf("y1: "); scanf("%lf",&y1); limparBuffer();
+    printf("z1: "); scanf("%lf",&z1); limparBuffer();
+    printf("x2: "); scanf("%lf",&x2); limparBuffer();
+    printf("y2: "); scanf("%lf",&y2); limparBuffer();
+    printf("z2: "); scanf("%lf",&z2); limparBuffer();
+
+    printf("Distancia = %.4f\n", sqrt((x2-x1)*(x2-x1)+(y2-y1)*(y2-y1)+(z2-z1)*(z2-z1)));
+}
+
+void calcularJurosCompostos(void)
+{
+    double capital, taxa, montante;
+    int tempo, i;
+
+    printf("Capital inicial: "); scanf("%lf",&capital); limparBuffer();
+    printf("Taxa de juros (%%): "); scanf("%lf",&taxa); limparBuffer();
+    printf("Tempo (periodos): "); scanf("%d",&tempo); limparBuffer();
+
+    taxa /= 100.0;
+    montante = capital;
+
+    printf("\nPeriodo / Montante\n");
+    printf("----------------------\n");
+    for (i=1;i<=tempo;i++) {
+        montante *= (1.0+taxa);
+        printf("%6d  / %.2f\n", i, montante);
+    }
+
+    printf("\nMontante final = %.2f\n", montante);
+    printf("Juros totais   = %.2f\n", montante-capital);
+}
+
+void calcularEstatisticas(void)
+{
+    int n,i;
+    double v[MAX];
+
+    printf("Digite o numero de elementos (max %d): ", MAX);
+    scanf("%d",&n); limparBuffer();
+    if (n<=0 || n>MAX) { printf("Valor invalido.\n"); return; }
+
+    for (i=0;i<n;i++) {
+        printf("Elemento[%d]: ",i+1);
+        scanf("%lf",&v[i]); limparBuffer();
+    }
+
+    calcularDesvioPadrao(v,n);
+    calcularMediana(v,n);
+    calcularModa(v,n);
+}
+
+void calcularDesvioPadrao(double v[], int n)
+{
+    int i;
+    double soma=0.0, media, somaQuadrados=0.0, desvio;
+    for (i=0;i<n;i++) soma+=v[i];
+    media = soma/n;
+    for (i=0;i<n;i++) somaQuadrados += (v[i]-media)*(v[i]-media);
+    desvio = sqrt(somaQuadrados/n);
+    printf("Desvio padrao = %.4f\n", desvio);
+}
+
+void ordenarVetor(double v[], int n)
+{
+    int i,j;
+    double temp;
+    for (i=0;i<n-1;i++) {
+        for (j=i+1;j<n;j++) {
+            if (v[i]>v[j]) { temp=v[i]; v[i]=v[j]; v[j]=temp; }
+        }
+    }
+}
+
+void calcularMediana(double v[], int n)
+{
+    double mediana;
+    double vCopia[MAX];
+    int i;
+
+    /* Cria uma copia do vetor para nao alterar a ordem original do vetor recebido */
+    for (i = 0; i < n; i++) {
+        vCopia[i] = v[i];
+    }
+
+    ordenarVetor(vCopia, n);
+
+    if (n % 2 == 0) mediana = (vCopia[n/2-1] + vCopia[n/2]) / 2.0;
+    else mediana = vCopia[n/2];
+
+    printf("Mediana = %.4f\n", mediana);
+}
+
+void calcularModa(double v[], int n)
+{
+    int i,j,maxFreq=0,freq;
+    double moda=v[0];
+
+    for (i=0;i<n;i++) {
+        freq=1;
+        for (j=i+1;j<n;j++) if (v[j]==v[i]) freq++;
+        if (freq>maxFreq) { maxFreq=freq; moda=v[i]; }
+    }
+
+    if (maxFreq==1) printf("Nao ha moda (todos os valores aparecem uma vez).\n");
+    else printf("Moda = %.4f (aparece %d vezes)\n", moda, maxFreq);
 }
